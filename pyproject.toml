@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "faultline"
+version = "0.1.0"
+description = "Automated root cause analysis for quality events: defect-code correction, 6M classification, exposure-adjusted hotspots, change points, change-log alignment and CAPA effectiveness."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Brannon Okada", email = "okadabrannon@gmail.com" }]
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24", "pandas>=2.0", "scipy>=1.10", "scikit-learn>=1.4", "openpyxl>=3.1"]
+keywords = ["root-cause-analysis", "quality", "capa", "pareto", "ishikawa", "change-point-detection", "manufacturing"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+faultline = "faultline.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/okadabrannon/faultline"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
