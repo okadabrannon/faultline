@@ -1,0 +1,24 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: pip install -e ".[dev]"
+      - run: pytest -q
+      - name: Smoke test the CLI on sample data
+        run: |
+          python scripts/generate_sample_data.py
+          faultline sample_data/quality_events.csv --production sample_data/production.csv --capa sample_data/capa.csv --changes sample_data/change_log.csv --environment sample_data/environment.csv --truth sample_data/ground_truth.csv --causes sample_data/ground_truth_causes.csv --out reports
